@@ -27,3 +27,4 @@ test-results
 !.vscode/extentions.json
 !.vscode/settings.json
  
+prisma/client

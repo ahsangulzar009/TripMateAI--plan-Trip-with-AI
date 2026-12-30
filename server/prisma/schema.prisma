@@ -1,0 +1,29 @@
+
+
+generator client {
+  provider = "prisma-client"
+  output   = "./client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role{
+  USER
+  ADMIN
+}
+model User{
+  id                  String      @id @default(uuid(7)) @db.Uuid
+  name                String?   
+  email               String      @unique
+  photoUrl            String?
+  role                Role        @default(USER)
+  tripCoins           Int         @default(150)
+
+  // trips               Trip[]
+
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime     @updatedAt
+}
+

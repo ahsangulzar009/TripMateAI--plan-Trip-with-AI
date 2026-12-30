@@ -6,4 +6,5 @@ export const env = {
   api_version: process.env.API_VERSION,
   databaseUrl: process.env.DATABASE_URL,
   directUrl: process.env.DIRECT_URL,
+  jwtSecret: process.env.JWT_SECRET
 }

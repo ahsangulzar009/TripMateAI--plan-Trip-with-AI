@@ -6,7 +6,7 @@
     "types": [
       "node"
     ],
-    "rootDir": "./src",
+    "rootDir": ".",
     "outDir": "./dist",
     "strict": true,
     "forceConsistentCasingInFileNames": true,
@@ -21,7 +21,8 @@
     }
   },
   "include": [
-    "./src"
+    "./src",
+    "prisma/client/**/*.ts"
   ],
   "exclude": [
     "node_modules",

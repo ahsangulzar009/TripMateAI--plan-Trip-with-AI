@@ -90,6 +90,33 @@ function mapDbError(err: Error): DbError | null {
   return null;
 }
 
+function mapJwtError(err: Error) {
+  switch (err.name) {
+    case "JsonWebTokenError":
+      return {
+        status: 401,
+        code: "invalid_token",
+        message: "Invalid authentication token",
+      };
+
+    case "TokenExpiredError":
+      return {
+        status: 401,
+        code: "token_expired",
+        message: "Your authentication token has expired",
+      };
+
+    case "NotBeforeError":
+      return {
+        status: 401,
+        code: "token_not_active",
+        message: "Your authentication token is not active yet",
+      };
+
+    default:
+      return null;
+  }
+}
 
 export function errorHandler(err: CustomError, req: Request, res: Response, _next: NextFunction) {
   let statusCode = res.statusCode && res.statusCode !== 200 ? res.statusCode : (err.statusCode ?? err.status ?? 500)
@@ -97,6 +124,7 @@ export function errorHandler(err: CustomError, req: Request, res: Response, _nex
   let code = "error"
   let hint: string | undefined = undefined
   const dbError = mapDbError(err);
+  const jwtError = mapJwtError(err);
 
   if (err.type === "entity.parse.failed") {
     statusCode = 400
@@ -110,6 +138,10 @@ export function errorHandler(err: CustomError, req: Request, res: Response, _nex
     statusCode = dbError.status
     code = dbError.code
     message = dbError.message
+  } else if (jwtError) {
+    statusCode = jwtError.status;
+    code = jwtError.code;
+    message = jwtError.message;
   } else if (statusCode === 500) {
     code = "server_error"
   } else if (statusCode === 401) {

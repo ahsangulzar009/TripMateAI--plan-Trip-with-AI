@@ -17,6 +17,7 @@ model User{
   id                  String      @id @default(uuid(7)) @db.Uuid
   name                String?   
   email               String      @unique
+  password            String
   photoUrl            String?
   role                Role        @default(USER)
   tripCoins           Int         @default(150)

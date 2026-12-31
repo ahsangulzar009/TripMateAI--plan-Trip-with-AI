@@ -23,6 +23,9 @@
       "onFail": "download"
     }
   },
+  "pnpm": {
+    "onlyBuiltDependencies": ["*"]
+  },
   "packageManager": "pnpm@12.31.0",
   "devDependencies": {
     "@types/compression": "^1.8.1",

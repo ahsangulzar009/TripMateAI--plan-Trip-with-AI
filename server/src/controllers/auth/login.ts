@@ -4,7 +4,7 @@ import { generateAccessToken } from '@/utils/jwt.js';
 import { verifyPassword } from '@/utils/password.js';
 import { Request, Response } from 'express';
 
-export async function login(req: Request, res: Response) {
+export async function login(req: Request, res: Response<LoginResponse>) {
   const { email, password } = req.body;
 
   if (!email || !password) {
@@ -12,28 +12,22 @@ export async function login(req: Request, res: Response) {
     throw new Error("eamil or password is required")
   }
 
-  // Find user
   const user = await prisma.user.findUnique({
     where: { email }
   });
-
   if (!user) {
     res.status(401)
     throw new Error("Invalid cradentials")
   }
-
-
   const isPasswordValid = await verifyPassword(
     password,
     user.password
   );
-
   if (!isPasswordValid) {
     res.status(401)
     throw new Error("Invalid cradentials")
   }
 
-  // Generate access token
   const accessToken = generateAccessToken({
     userId: user.id,
     email: user.email,
@@ -59,8 +53,8 @@ export async function login(req: Request, res: Response) {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'strict',
-    maxAge: 10 * 60 * 1000,
-    path: '/'
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+    path: '/api'
   });
 
   return res.status(200).json({

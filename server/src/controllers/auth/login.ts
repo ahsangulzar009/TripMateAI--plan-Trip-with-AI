@@ -53,8 +53,7 @@ export async function login(req: Request, res: Response<LoginResponse>) {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'strict',
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-    path: '/api'
+    maxAge: 7 * 24 * 60 * 60 * 1000
   });
 
   return res.status(200).json({

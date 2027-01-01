@@ -4,8 +4,7 @@ export function logout(_req: Request, res: Response) {
   res.clearCookie('accessToken', {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict',
-    path: '/api/'
+    sameSite: 'strict'
   });
 
   return res.status(200).json({

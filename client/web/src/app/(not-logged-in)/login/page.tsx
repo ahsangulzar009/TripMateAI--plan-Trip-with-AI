@@ -2,21 +2,17 @@
 
 import { useActionState, useEffect } from "react";
 import Link from "next/link";
-
+import { ArrowRight, Sparkles, WalletCards, Map, Coins, Plane, } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ApiResponse } from "@/lib/ApiResponse";
 import { tripApi } from "@/lib/tripApiCall";
-import { useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/AuthProvider";
+import Image from "next/image";
+import { motion } from "motion/react"
 
 type LoginUser = {
   user: {
@@ -27,9 +23,12 @@ type LoginUser = {
   };
 };
 
-type LoginState = ApiResponse<LoginUser>
+type LoginState = ApiResponse<LoginUser>;
 
-async function loginAction (_prevState: LoginState, formData: FormData): Promise<LoginState> {
+async function loginAction(
+  _prevState: LoginState,
+  formData: FormData
+): Promise<LoginState> {
   const email = String(formData.get("email"));
   const password = String(formData.get("password"));
 
@@ -45,7 +44,7 @@ async function loginAction (_prevState: LoginState, formData: FormData): Promise
     success: result.data.success,
     user: result.data.user,
   };
-};
+}
 
 const initialState: LoginState = {
   success: false,
@@ -54,7 +53,7 @@ const initialState: LoginState = {
 
 const LoginPage = () => {
   const router = useRouter();
-  const {refreshUser} = useAuth()
+  const { refreshUser } = useAuth();
 
   const [state, formAction, isPending] = useActionState(
     loginAction,
@@ -63,69 +62,169 @@ const LoginPage = () => {
 
   useEffect(() => {
     if (state.success) {
-      refreshUser()
+      refreshUser();
       router.replace("/");
     }
   }, [state.success]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted/40 px-4 py-8">
-      <form action={formAction} className="w-full max-w-md">
-        <Card className="shadow-sm">
-          <CardHeader className="space-y-2 text-center">
-            <CardTitle className="text-2xl font-bold tracking-tight">
-              Welcome Back
-            </CardTitle>
-            <CardDescription>
-              Enter your email and password to access your account.
-            </CardDescription>
-          </CardHeader>
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f1f5fc] px-4 py-2">
 
-          <CardContent className="space-y-5">
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="name@example.com"
-                autoComplete="email"
-                required
+      <motion.div
+        className="absolute left-0 top-[15%] flex -translate-y-1/2 items-center"
+        initial={{ x: "-20vw" }}
+        animate={{ x: "110vw", y: [0, -25, 0, 25, 0] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+      >
+        <div className="h-px w-32 bg-linear-to-r from-transparent to-primary" />
+        <Plane className="h-9 w-9 rotate-45 text-primary" />
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="relative z-10 w-full max-w-md"
+
+      >
+        <Card className="w-full max-w-md rounded-2xl border border-slate-200/80 bg-white/80 shadow-sm">
+
+          <CardContent className="space-y-4 px-6 sm:px-8">
+
+            {/* Logo */}
+            <motion.div
+              className="flex justify-center"
+              animate={{ y: [0, -8, 0] }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              <Image
+                src="/icon.png"
+                alt="Tripp.AI Logo"
+                width={48}
+                height={48}
+                priority
+                className="rounded-xl"
               />
+            </motion.div>
+
+            {/* Badge */}
+            <div className="flex justify-center">
+              <div className="flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-slate-600">
+                <Sparkles className="h-3.5 w-3.5 text-primary" />
+                Your next adventure starts here
+              </div>
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                name="password"
-                type="password"
-                placeholder="Enter your password"
-                autoComplete="current-password"
-                required
-              />
+            {/* Heading */}
+            <div className="space-y-2 text-center">
+              <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+                Travel more {" "}
+                <span className="text-blue-600">Plan less.</span>
+              </h1>
+
+              <p className="text-sm leading-relaxed text-slate-500">
+                Tripp.AI creates personalized trips based on your interests,
+                dates and budget.
+              </p>
             </div>
 
-            {!state.success && (
-              <p className="text-sm text-destructive">{state.message}</p>
-            )}
+            {/* Features */}
+            <div className="grid grid-cols-3 gap-3 py-1">
 
-            <Button type="submit" className="w-full" disabled={isPending}>
-              {isPending ? "Logging in..." : "Login"}
-            </Button>
+              <div className="flex flex-col items-center gap-2 text-center">
+                <Sparkles className="h-5 w-5 text-primary" />
+                <span className="text-xs text-slate-600">
+                  AI Itineraries
+                </span>
+              </div>
 
-            <p className="text-center text-sm text-muted-foreground">
-              Don't have an account?{" "}
-              <Link
-                href="/signup"
-                className="font-medium text-primary hover:underline"
+              <div className="flex flex-col items-center gap-2 text-center">
+                <WalletCards className="h-5 w-5 text-primary" />
+                <span className="text-xs text-slate-600">
+                  Smart Budget
+                </span>
+              </div>
+
+              <div className="flex flex-col items-center gap-2 text-center">
+                <Map className="h-5 w-5 text-primary" />
+                <span className="text-xs text-slate-600">
+                  Easy Routes
+                </span>
+              </div>
+
+            </div>
+
+            {/* Login Form */}
+            <form action={formAction} className="space-y-4">
+
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="name@example.com"
+                  autoComplete="email"
+                  required
+                  className="h-11"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  name="password"
+                  type="password"
+                  placeholder="Enter your password"
+                  autoComplete="current-password"
+                  required
+                  className="h-11"
+                />
+              </div>
+
+              {!state.success && state.message && (
+                <p className="text-sm text-destructive">
+                  {state.message}
+                </p>
+              )}
+
+              <motion.div
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
               >
-                Sign up
-              </Link>
-            </p>
+                <Button
+                  type="submit"
+                  disabled={isPending}
+                  className="h-11 w-full font-semibold "
+                >
+                  {isPending ? "Logging in..." : "Login"}
+
+                  {!isPending && (
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  )}
+                </Button>
+              </motion.div>
+
+            </form>
+
+            <Link
+              href="/signup"
+              className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white py-2.5 text-xs text-slate-600 transition-colors hover:bg-blue-50"
+            >
+              <Coins className="h-4 w-4 text-blue-600" />
+              <span>
+                Get <strong>150 Free Trip Coins</strong> on signup
+              </span>
+              <ArrowRight className="h-3.5 w-3.5 text-blue-600" />
+            </Link>
           </CardContent>
         </Card>
-      </form>
+      </motion.div>
     </div>
   );
 };

@@ -18,9 +18,11 @@ export const login = async (
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     })
-
+    
     const res = await response.json()
-    if (!response.ok) return { success: false, message: "Network Error" }
+    if (!response.ok) return {
+      ...res
+    }
 
     return { data: res, status: response.status };
 

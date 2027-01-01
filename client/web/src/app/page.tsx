@@ -1,9 +1,13 @@
 'use client'
 
-import { Button } from "@/components/ui/button";
+
+import { useAuth } from "@/hooks/AuthProvider";
 
 export default function Home() {
+  const {user} = useAuth()
   return (
-    <Button>Hi</Button>
+    <div>
+      {user?.email} - {user?.name} - {user?.role} - {user?.id}
+    </div>
   );
 }

@@ -20,7 +20,7 @@ export const signup = async (
     })
 
     const res = await response.json()
-    if (!response.ok) return { success: false, message: "Network Error" }
+    if (!response.ok) return { ...res }
 
     return { data: res, status: response.status };
 

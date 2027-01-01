@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Montserrat, Geist } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { AuthProvider } from "@/hooks/AuthProvider";
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 const inter = Inter({ subsets: ["latin"], variable: '--font-inter' });
@@ -23,7 +24,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={cn("font-sans", geist.variable)}
     >
-      <body className={`${inter.variable} ${montserrat.variable} font-sans`}>{children}</body>
+      <body className={`${inter.variable} ${montserrat.variable} font-sans`}>
+        <AuthProvider>
+          {children}
+        </AuthProvider>
+      </body>
     </html>
   );
 }

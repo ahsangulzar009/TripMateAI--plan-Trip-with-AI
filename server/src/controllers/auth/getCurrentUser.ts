@@ -13,7 +13,8 @@ export async function getCurrentUser(req: Request, res: Response<CurrentUserResp
       id: true,
       email: true,
       name: true,
-      role: true
+      role: true,
+      tripCoins: true
     }
   });
 
@@ -32,5 +33,6 @@ type CurrentUserResponse = {
     email: string;
     name: string | null;
     role: "ADMIN" | "USER";
+    tripCoins: number
   }
 };

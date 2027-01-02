@@ -11,6 +11,7 @@ type User = {
   email: string;
   name: string | null;
   role: "ADMIN" | "USER";
+  tripCoins: number
 };
 
 type LogoutResult = {
@@ -58,8 +59,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (!data?.success) {
         return {
-          success: false,
-          message: data?.message
+          success: data.success,
+          message: data.message
         };
       }
 

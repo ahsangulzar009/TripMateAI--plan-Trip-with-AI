@@ -103,7 +103,7 @@ const LoginPage = () => {
             >
               <Image
                 src="/icon.png"
-                alt="Tripp.AI Logo"
+                alt="SafarAI Logo"
                 width={48}
                 height={48}
                 priority
